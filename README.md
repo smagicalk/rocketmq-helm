@@ -6,7 +6,27 @@ https://github.com/itboon/rocketmq-helm
 
 - Kubernetes 1.18+
 - Helm 3.3+
-- RocketMQ `>= 4.5`
+- 默认值为 Docker Hub 可拉取的 `apache/rocketmq:5.5.0`；Apache 已发布 5.5.1 二进制，但对应官方 Docker image tag 尚未发布。
+
+### 使用自建的 RocketMQ 5.5.1 镜像
+
+Dockerfile/CI 可构建 5.5.1；镜像推送到配置的 `CR_REPO` 后，将示例仓库地址替换为实际值，再同时覆盖 repository 和 tag：
+
+```yaml
+image:
+  repository: ghcr.io/<owner>/rocketmq
+  tag: "5.5.1"
+```
+
+## 组件配置透传
+
+- `broker.config` → Broker `broker-base.conf`；`controller.config` → Controller `controller-base.conf`。
+- `nameserver.config` → 普通模式下的 `namesrv.conf` 并以 `NamesrvStartup -c` 加载；Controller-in-NameServer 模式下会与 `controller.config` 合并生成专用配置，NameServer 同名项优先，chart 生成的 DLedger 拓扑项最后覆盖。
+- `proxy.config` → Proxy JSON；chart 始终以 `clusterName` 写入 `rocketMQClusterName`，忽略用户 map 中同名值。
+- Properties map 使用 RocketMQ Java 配置字段名（camelCase），值按标量字符串写入；Proxy map 使用 JSON 可表示的值。Chart 不维护穷举字段 schema，字段是否被当前 `image.tag` 对应的 RocketMQ 版本识别，由 RocketMQ 本体决定。
+- Broker 的 `brokerClusterName`、`brokerName`、`brokerRole`、`brokerId` 和 Controller 的 DLedger peers/store path/selfId 属于 chart/runtime 管理项，不要在 map 中覆盖。
+
+完整透传示例见 [`examples/experimental/config-pass-through.yaml`](examples/experimental/config-pass-through.yaml)；它是测试 overlay，不是生产容量配置，可用 `helm template` 检查生成的 ConfigMap。
 
 ## 添加 helm 仓库
 
@@ -140,19 +160,30 @@ dashboard:
 ``` yaml
 image:
   repository: apache/rocketmq
-  # tag: 5.2.0
-  tag: 4.9.7
+  # Docker Hub 公共 tag；5.5.1 需要使用下方自建镜像覆盖
+  tag: 5.5.0
 ```
 
-### 部署特定版本
+### 使用自建的 RocketMQ 5.5.1 镜像
 
-``` shell
+Dockerfile/CI 可构建 5.5.1；只有将镜像推送到仓库后，才能覆盖为该仓库/tag：
+
+```yaml
+image:
+  repository: ghcr.io/<owner>/rocketmq
+  tag: "5.5.1"
+```
+
+### 部署 Docker Hub 公共版本
+
+```shell
 helm upgrade --install rocketmq \
   --namespace rocketmq-demo \
   --create-namespace \
-  --set image.tag="5.2.0" \
+  --set image.tag="5.5.0" \
   rocketmq-repo/rocketmq
 ```
+
 
 ### 内存管理
 
