@@ -28,12 +28,16 @@ image:
 
 完整透传示例见 [`examples/experimental/config-pass-through.yaml`](examples/experimental/config-pass-through.yaml)；它是测试 overlay，不是生产容量配置，可用 `helm template` 检查生成的 ConfigMap。
 
-## 添加 helm 仓库
+## 添加 Helm 仓库
 
-``` shell
-## 添加 helm 仓库
-helm repo add rocketmq-repo https://helm-charts.itboon.top/rocketmq
+本仓库 chart 通过 GitHub Pages 提供。首次启用时，在仓库 `Settings > Pages` 的 `Build and deployment` 中选择 `Deploy from a branch`，分支选 `gh-pages`、目录选 `/(root)`。现有 `Release Charts` workflow 会在 `main` 上的 chart 版本变更时更新 `gh-pages/index.yaml`。
+
+添加并更新仓库索引：
+
+```shell
+helm repo add rocketmq-repo https://smagicalk.github.io/rocketmq-helm
 helm repo update rocketmq-repo
+helm search repo rocketmq-repo
 ```
 
 ## 部署案例
