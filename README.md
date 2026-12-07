@@ -30,7 +30,10 @@ image:
 
 ## 添加 Helm 仓库
 
-本仓库 chart 通过 GitHub Pages 提供。首次启用时，在仓库 `Settings > Pages` 的 `Build and deployment` 中选择 `Deploy from a branch`，分支选 `gh-pages`、目录选 `/(root)`。现有 `Release Charts` workflow 会在 `main` 上的 chart 版本变更时更新 `gh-pages/index.yaml`。
+本仓库通过 GitHub Pages 发布 Helm 仓库，索引由 `gh-pages/index.yaml` 提供。当前可用版本：
+
+- `rocketmq`：Chart `12.7.0`，RocketMQ `5.5.0`
+- `rocketmq-cluster`：Chart `12.7.0`，RocketMQ `5.5.0`
 
 添加并更新仓库索引：
 
@@ -38,6 +41,13 @@ image:
 helm repo add rocketmq-repo https://smagicalk.github.io/rocketmq-helm
 helm repo update rocketmq-repo
 helm search repo rocketmq-repo
+```
+
+固定安装当前发布版本：
+
+```shell
+helm upgrade --install rocketmq rocketmq-repo/rocketmq \
+  --version 12.7.0 --namespace rocketmq-demo --create-namespace
 ```
 
 ## 部署案例

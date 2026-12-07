@@ -8,12 +8,14 @@ https://github.com/itboon/rocketmq-helm
 - Helm 3.3+
 - RocketMQ `>= 4.5`
 
-## 添加 helm 仓库
+## 添加 Helm 仓库
 
-``` shell
-## 添加 helm 仓库
-helm repo add rocketmq-repo https://helm-charts.itboon.top/rocketmq
+本 fork 当前发布 `rocketmq` Chart `12.7.0`（RocketMQ `5.5.0`）。添加 GitHub Pages 仓库：
+
+```shell
+helm repo add rocketmq-repo https://smagicalk.github.io/rocketmq-helm
 helm repo update rocketmq-repo
+helm search repo rocketmq-repo/rocketmq
 ```
 
 ## 部署案例
