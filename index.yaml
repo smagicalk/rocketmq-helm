@@ -3,7 +3,24 @@ entries:
   rocketmq:
   - apiVersion: v2
     appVersion: 5.5.0
-    created: "2026-12-07T20:27:39.637604+08:00"
+    created: "2026-12-08T21:39:15.1843831+08:00"
+    description: RocketMQ Helm chart
+    digest: 1fd8689a6d77db2d480ae35098da6f4fd8ada18e7c772b5bad4680400070dd74
+    keywords:
+    - rocketmq
+    - kubernetes
+    - apache
+    maintainers:
+    - name: itboon
+      url: https://github.com/smagicalk/rocketmq-helm
+    name: rocketmq
+    type: application
+    urls:
+    - https://smagicalk.github.io/rocketmq-helm/rocketmq-12.7.1.tgz
+    version: 12.7.1
+  - apiVersion: v2
+    appVersion: 5.5.0
+    created: "2026-12-08T21:39:15.1810934+08:00"
     description: RocketMQ Helm chart
     digest: d18e9489b1b7010dad510fc663cd7c541da745323084ff547f006ba7b2a71ec0
     keywords:
@@ -667,7 +684,24 @@ entries:
   rocketmq-cluster:
   - apiVersion: v2
     appVersion: 5.5.0
-    created: "2026-12-07T20:27:39.6391995+08:00"
+    created: "2026-12-08T21:39:15.1881631+08:00"
+    description: RocketMQ Helm chart
+    digest: 5881a87178f38857d1085ad848b9e63e382316d5c5b1f382ac3098f99c3eb581
+    keywords:
+    - rocketmq
+    - kubernetes
+    - apache
+    maintainers:
+    - name: itboon
+      url: https://github.com/smagicalk/rocketmq-helm
+    name: rocketmq-cluster
+    type: application
+    urls:
+    - https://smagicalk.github.io/rocketmq-helm/rocketmq-cluster-12.7.1.tgz
+    version: 12.7.1
+  - apiVersion: v2
+    appVersion: 5.5.0
+    created: "2026-12-08T21:39:15.1865196+08:00"
     description: RocketMQ Helm chart
     digest: 85f87179f56cbfda07fc374992bb9e1c2c8a67a3554aef929e6561a9efec99ce
     keywords:
@@ -1022,4 +1056,4 @@ entries:
     urls:
     - https://github.com/itboon/rocketmq-helm/releases/download/rocketmq-cluster-chart-11.0.0/rocketmq-cluster-11.0.0.tgz
     version: 11.0.0
-generated: "2026-12-07T20:27:39.636004+08:00"
+generated: "2026-12-08T21:39:15.1761451+08:00"
