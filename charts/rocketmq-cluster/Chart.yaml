@@ -8,7 +8,7 @@ appVersion: '5.4.0'
 
 maintainers:
   - name: itboon
-    url: 'https://github.com/itboon/rocketmq-helm'
+    url: 'https://github.com/smagicalk/rocketmq-helm'
 
 keywords:
   - rocketmq
