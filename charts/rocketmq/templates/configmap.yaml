@@ -1,3 +1,19 @@
+{{- $proxyConfig := deepCopy (.Values.proxy.config | default dict) -}}
+{{- $_ := set $proxyConfig "rocketMQClusterName" .Values.clusterName -}}
+{{- $nameserverConfig := list -}}
+{{- range $key, $value := .Values.nameserver.config -}}
+{{- $nameserverConfig = append $nameserverConfig (printf "%s = %v" $key $value) -}}
+{{- end -}}
+{{- $enableControllerInNamesrv := eq (include "rocketmq.enableControllerInNamesrv" .) "true" -}}
+{{- $nameserverControllerConfig := deepCopy (.Values.controller.config | default dict) -}}
+{{- range $key, $value := .Values.nameserver.config -}}
+{{- $_ := set $nameserverControllerConfig $key $value -}}
+{{- end -}}
+{{- if $enableControllerInNamesrv -}}
+{{- $_ := set $nameserverControllerConfig "enableControllerInNamesrv" true -}}
+{{- $_ := set $nameserverControllerConfig "controllerDLegerPeers" (include "rocketmq.controller.dlegerPeers" .) -}}
+{{- $_ := set $nameserverControllerConfig "controllerStorePath" "/home/rocketmq/controller-data" -}}
+{{- end -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -21,10 +37,16 @@ data:
 {{- end }}
     controllerDLegerPeers = {{ include "rocketmq.controller.dlegerPeers" $ }}
     controllerStorePath = /home/rocketmq/controller-data
-  proxy.json: |
-    {
-      "rocketMQClusterName": "{{ .Values.clusterName }}"
-    }
+{{- if $enableControllerInNamesrv }}
+  namesrv-controller.conf: |
+{{- range $key, $value := $nameserverControllerConfig }}
+    {{ $key }} = {{ $value }}
+{{- end }}
+{{- end }}
+  proxy.json: {{ toJson $proxyConfig | quote }}
+{{ if $nameserverConfig }}
+  namesrv.conf: {{ join "\n" $nameserverConfig | quote }}
+{{ end }}
   mq-server-start.sh: |
     java -version
     if [ $? -ne 0 ]; then
@@ -102,7 +124,11 @@ data:
 
     init_controller_conf() {
       rm -f ${CONTROLLER_CONF_FILE}
-      cp /etc/rocketmq/base-cm/controller-base.conf ${CONTROLLER_CONF_FILE}
+      local controller_config_source=/etc/rocketmq/base-cm/controller-base.conf
+      if [ "$ROCKETMQ_PROCESS_ROLE" = "nameserver" ] && [ "$enableControllerInNamesrv" = "true" ]; then
+        controller_config_source=/etc/rocketmq/base-cm/namesrv-controller.conf
+      fi
+      cp "$controller_config_source" ${CONTROLLER_CONF_FILE}
       controllerDLegerSelfId="n${HOSTNAME##*-}"
       if [ -n "$MY_POD_NAME" ]; then
         controllerDLegerSelfId="n${MY_POD_NAME##*-}"
@@ -126,6 +152,8 @@ data:
       if [ "$enableControllerInNamesrv" = "true" ]; then
         init_controller_conf
         java ${JAVA_OPT} org.apache.rocketmq.namesrv.NamesrvStartup -c ${CONTROLLER_CONF_FILE}
+      elif [ -f /etc/rocketmq/namesrv.conf ]; then
+        java ${JAVA_OPT} org.apache.rocketmq.namesrv.NamesrvStartup -c /etc/rocketmq/namesrv.conf
       else
         java ${JAVA_OPT} org.apache.rocketmq.namesrv.NamesrvStartup
       fi

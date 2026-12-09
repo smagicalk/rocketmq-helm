@@ -3,7 +3,7 @@ nameOverride: rocketmq
 
 image:
   repository: "apache/rocketmq"
-  tag: "5.4.0"
+  tag: "5.5.0"
   pullPolicy: IfNotPresent
   pullSecrets: []
   # - name: secretName
@@ -82,6 +82,8 @@ broker:
 
 nameserver:
   replicaCount: 3
+  # Optional NameServer properties for the selected RocketMQ 5.5.x image.
+  config: {}
 
   jvm:
     maxHeapSize: 600M
@@ -123,6 +125,8 @@ nameserver:
 proxy:
   enabled: true
   replicaCount: 2
+  # Optional RocketMQ 5.5.1 ProxyConfig JSON properties; rocketMQClusterName is chart-managed.
+  config: {}
   jvm:
     maxHeapSize: 1300M
     # javaOptsOverride: ""

@@ -6,16 +6,22 @@ https://github.com/smagicalk/rocketmq-helm
 
 - Kubernetes 1.18+
 - Helm 3.3+
-- RocketMQ `>= 4.5`
+- RocketMQ 默认镜像为 Docker Hub 可拉取的 `apache/rocketmq:5.5.0`；5.5.1 上游二进制已发布，但对应官方 Docker tag 尚缺。
 
-## 添加 Helm 仓库
+## 配置参数透传
 
-本 fork 当前发布 `rocketmq` Chart `12.7.0`（RocketMQ `5.5.0`）。添加 GitHub Pages 仓库：
+- `broker.config` 和 `controller.config` 是开放 map，分别渲染为 Broker/Controller properties。
+- `nameserver.config` 渲染为 NameServer properties；启用 Controller-in-NameServer 时与 `controller.config` 合并，NameServer 同名项优先，拓扑字段由 chart 覆盖。
+- `proxy.config` 渲染为 Proxy JSON；`rocketMQClusterName` 始终由 chart 的 `clusterName` 管理。
+- Properties map 使用 RocketMQ Java 配置字段 camelCase 与标量值；Proxy map 使用 JSON 值。不是穷举字段 schema，未知字段由 RocketMQ 5.5.x 自身决定如何处理。
+- `brokerClusterName`、`brokerName`、`brokerRole`、`brokerId`、Controller peers/store/selfId 属于 chart/runtime 管理字段，不要放入用户 map 覆盖。
+- 透传 overlay 示例：[`examples/experimental/config-pass-through.yaml`](../../examples/experimental/config-pass-through.yaml)。
 
-```shell
+## 添加 helm 仓库
+``` shell
+## 添加 helm 仓库
 helm repo add rocketmq-repo https://smagicalk.github.io/rocketmq-helm
 helm repo update rocketmq-repo
-helm search repo rocketmq-repo/rocketmq
 ```
 
 ## 部署案例
@@ -72,7 +78,7 @@ helm upgrade --install rocketmq \
 
 ```
 
-> 具体资源配额请根据实际环境调整，参考 [examples](https://github.com/smagicalk/rocketmq-helm/tree/main/examples)
+> 具体资源配额请根据实际环境调整，参考 [examples](https://github.com/itboon/rocketmq-helm/tree/main/examples)
 
 ## 部署详情
 
@@ -142,19 +148,23 @@ dashboard:
 ``` yaml
 image:
   repository: apache/rocketmq
-  # tag: 5.2.0
-  tag: 4.9.7
+  tag: "5.5.0"
 ```
 
-### 部署特定版本
+### 使用自建的 RocketMQ 5.5.1 镜像
+
+Dockerfile/CI 可构建 5.5.1；先推送镜像，再覆盖 `image.repository` 与 `image.tag`，完整配置见仓库根 README。
+
+### 部署 Docker Hub 公共版本
 
 ``` shell
 helm upgrade --install rocketmq \
   --namespace rocketmq-demo \
   --create-namespace \
-  --set image.tag="5.2.0" \
+  --set image.tag="5.5.0" \
   rocketmq-repo/rocketmq
 ```
+
 
 ### 内存管理
 

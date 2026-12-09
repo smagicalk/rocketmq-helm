@@ -10,6 +10,7 @@ on:
       - 'charts/*/Chart.yaml'
     branches:
       - main
+      - release/rocketmq-12.7.2
 
 jobs:
   release:

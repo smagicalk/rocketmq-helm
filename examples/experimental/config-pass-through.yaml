@@ -1,0 +1,29 @@
+# Configuration pass-through smoke-test overlay for Helm template.
+# Replace storageClass with a provisioner available in the target cluster before installing.
+# This example enables the integrated DLedger controller mode and is not a production sizing profile.
+controllerModeEnabled: true
+
+broker:
+  size:
+    master: 1
+    replica: 2
+  config:
+    waitTimeMillsInSendQueue: 1200
+
+controller:
+  enabled: false
+  config:
+    controllerDLegerGroup: rocketmq-test-group
+    enableElectUncleanMaster: false
+
+nameserver:
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: local-path
+  config:
+    orderMessageEnable: true
+
+proxy:
+  config:
+    proxyName: rocketmq-config-test-proxy

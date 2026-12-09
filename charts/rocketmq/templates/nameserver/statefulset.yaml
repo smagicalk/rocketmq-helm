@@ -131,6 +131,12 @@ spec:
           subPath: mq-server-start.sh
         - mountPath: /etc/rocketmq/base-cm
           name: base-cm
+        {{- with .config }}
+        - mountPath: /etc/rocketmq/namesrv.conf
+          name: nameserver-config
+          subPath: namesrv.conf
+          readOnly: true
+        {{- end }}
         - mountPath: /home/rocketmq/logs
           name: nameserver-storage
           subPath: logs
@@ -152,6 +158,14 @@ spec:
       - configMap:
           name: {{ include "rocketmq.configmap.fullname" $ }}
         name: base-cm
+      {{- with .config }}
+      - name: nameserver-config
+        configMap:
+          name: {{ $configmapName }}
+          items:
+            - key: namesrv.conf
+              path: namesrv.conf
+      {{- end }}
   {{- if not .persistence.enabled }}
       - name: nameserver-storage
         emptyDir: {}
