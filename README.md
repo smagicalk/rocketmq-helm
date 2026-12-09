@@ -32,8 +32,8 @@ image:
 
 本仓库通过 GitHub Pages 发布 Helm 仓库，索引由 `gh-pages/index.yaml` 提供。当前可用版本：
 
-- `rocketmq`：Chart `12.7.2`，RocketMQ `5.5.0`
-- `rocketmq-cluster`：Chart `12.7.2`，RocketMQ `5.5.0`
+- `rocketmq`：Chart `12.7.3`，RocketMQ `5.5.0`
+- `rocketmq-cluster`：Chart `12.7.3`，RocketMQ `5.5.0`
 
 添加并更新仓库索引：
 
@@ -47,7 +47,7 @@ helm search repo rocketmq-repo
 
 ```shell
 helm upgrade --install rocketmq rocketmq-repo/rocketmq \
-  --version 12.7.2 --namespace rocketmq-demo --create-namespace
+  --version 12.7.3 --namespace rocketmq-demo --create-namespace
 ```
 
 ## 部署案例

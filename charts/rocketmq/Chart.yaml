@@ -3,7 +3,7 @@ name: rocketmq
 description: RocketMQ Helm chart
 type: application
 
-version: 12.7.2
+version: 12.7.3
 appVersion: '5.5.0'
 
 maintainers:

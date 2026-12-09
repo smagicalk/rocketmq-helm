@@ -78,7 +78,7 @@ helm upgrade --install rocketmq \
 
 ```
 
-> 具体资源配额请根据实际环境调整，参考 [examples](https://github.com/itboon/rocketmq-helm/tree/main/examples)
+> 具体资源配额请根据实际环境调整，参考 [examples](https://github.com/smagicalk/rocketmq-helm/tree/main/examples)
 
 ## 部署详情
 
